@@ -1,0 +1,92 @@
+# Anvil application configuration file
+# This defines the data tables and application settings.
+
+---
+correct_dependency_ids: {}
+dependencies: []
+services:
+- name: tables
+  client_config: {}
+  server_config: {}
+- name: anvil.services.firestore
+  client_config: {}
+  server_config: {}
+startup: {type: form, name: MainLayout}
+package_name: TeamLeadDashboard
+allow_embedding: false
+name: Team Lead Management Dashboard
+runtime_options: {version: 3, client_version: '3.10'}
+db_schema:
+  team_members:
+    title: team_members
+    client: none
+    server: full
+    columns:
+    - name: name
+      type: text
+      admin_ui: {width: 150}
+    - name: role
+      type: text
+      admin_ui: {width: 200}
+    - name: strengths
+      type: text
+      admin_ui: {width: 200}
+    - name: development_areas
+      type: text
+      admin_ui: {width: 200}
+    - name: goals
+      type: text
+      admin_ui: {width: 200}
+    - name: skill_ui
+      type: number
+      admin_ui: {width: 80}
+    - name: skill_api
+      type: number
+      admin_ui: {width: 80}
+    - name: skill_performance
+      type: number
+      admin_ui: {width: 80}
+    - name: skill_automation
+      type: number
+      admin_ui: {width: 80}
+    - name: skill_mobile
+      type: number
+      admin_ui: {width: 80}
+  daily_tasks:
+    title: daily_tasks
+    client: none
+    server: full
+    columns:
+    - name: description
+      type: text
+      admin_ui: {width: 300}
+    - name: priority
+      type: text
+      admin_ui: {width: 100}
+    - name: status
+      type: text
+      admin_ui: {width: 100}
+    - name: due_date
+      type: date
+      admin_ui: {width: 120}
+  meeting_notes:
+    title: meeting_notes
+    client: none
+    server: full
+    columns:
+    - name: member
+      type: link_to_key
+      target: team_members
+      admin_ui: {width: 150}
+    - name: date
+      type: date
+      admin_ui: {width: 120}
+    - name: topics
+      type: text
+      admin_ui: {width: 250}
+    - name: action_items
+      type: text
+      admin_ui: {width: 250}
+    - name: next_meeting_notes
+      type: text
+      admin_ui: {width: 250}
